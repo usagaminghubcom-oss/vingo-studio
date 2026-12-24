@@ -2,152 +2,1245 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#090910">
-<title>Vingo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239865FF'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EV%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff3b0">
+<title>Vingo — Video & Photo Editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232b5cff'/%3E%3Cstop offset='.5' stop-color='%239b3dff'/%3E%3Cstop offset='1' stop-color='%23ff5a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 18.5v27l23-13.5z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#08080d;--card:#14141f;--line:#262636;--txt:#f4f4fa;--mut:#9494a8;--acc:#9865ff;--acc2:#ff4fa3;--blue:#4d9fe3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#07070c;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+img{max-width:100%}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden}
+.screen.active{display:flex}
+
+/* ---------------- HOME (pastel) ---------------- */
+#home{background:linear-gradient(180deg,#fff4ad 0%,#f6f4c6 26%,#dff3e4 48%,#bfe4ff 74%,#a8d3ff 100%);color:#243044;overflow-y:auto;padding:max(14px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));align-items:center}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.stars svg{position:absolute;width:34px;height:34px;fill:rgba(255,255,255,.28);stroke:#e6cf58;stroke-width:2.2;stroke-linejoin:round}
+.stars .s1{left:12%;top:30%;transform:rotate(-14deg);width:30px;height:30px}
+.stars .s2{left:53%;top:22%;transform:rotate(12deg);width:38px;height:38px}
+.stars .s3{left:62%;top:41%;transform:rotate(-8deg);width:20px;height:20px}
+.stars .s4{left:91%;top:11%;transform:rotate(18deg);width:24px;height:24px}
+.stars .s5{left:86%;top:41%;transform:rotate(-12deg);width:30px;height:30px}
+.stars .s6{left:26%;top:44%;transform:rotate(8deg);width:26px;height:26px}
+.home-head{position:relative;z-index:1;width:100%;max-width:430px;padding:6px 22px 0;display:flex;align-items:center}
+.home-brand{display:flex;align-items:center;gap:10px}
+.home-brand .h-logo{width:58px;height:58px;border-radius:15px;box-shadow:0 8px 22px rgba(80,120,200,.28)}
+.home-brand .h-word{height:38px;width:auto;display:block}
+.home-body{position:relative;z-index:1;width:100%;max-width:430px;flex:1;display:flex;flex-direction:column;padding:0 0 8px}
+.sec-title{margin:0;color:var(--blue);font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.home-body>.sec-title{padding:26px 24px 10px}
+.create-card{margin:0 16px;background:rgba(255,255,255,.82);border-radius:26px;box-shadow:0 14px 34px rgba(80,130,190,.18),inset 0 1px 0 rgba(255,255,255,.9);display:flex;justify-content:space-around;align-items:flex-start;padding:20px 8px 16px}
+.create-item{display:flex;flex-direction:column;align-items:center;width:31%;transition:transform .12s}
+.create-item:active{transform:scale(.95)}
+.create-circle{width:82px;height:82px;border-radius:50%;background:linear-gradient(145deg,#9fd3f7 0%,#bfe6cf 58%,#e6f2c2 100%);border:4px solid #fff;box-shadow:0 8px 18px rgba(70,140,190,.22);display:flex;align-items:center;justify-content:center;color:#fff}
+.create-circle svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.create-label{margin-top:9px;font-size:14px;font-weight:700;color:#6c8aa6}
+.news-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 10px}
+.news-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.news-card{position:relative;height:122px;border-radius:18px;overflow:hidden;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#fff;box-shadow:0 10px 22px rgba(60,90,150,.18);transition:transform .12s}
+.news-card:active{transform:scale(.96)}
+.news-card strong{position:relative;z-index:1;font-size:11.5px;letter-spacing:.5px;font-weight:800;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.news-card em{position:relative;z-index:1;font-style:normal;font-size:9.5px;font-weight:600;opacity:.9;margin-top:3px}
+.news-card .deco{position:absolute;font-weight:900;color:rgba(255,255,255,.26);line-height:1;pointer-events:none}
+.nc1{background:linear-gradient(140deg,#341b6b 0%,#a3379b 55%,#ff7b5a 100%)}
+.nc1 .deco{right:6px;top:8px;font-size:44px;letter-spacing:-2px}
+.nc2{background:linear-gradient(140deg,#ffb03a 0%,#ff7a3d 48%,#ff4d6d 100%)}
+.nc2 .deco{right:8px;top:12px;font-size:46px}
+.nc3{background:linear-gradient(140deg,#4db8ff 0%,#6d8cff 60%,#8a6dff 100%)}
+.nc3 .deco{left:-2px;bottom:32px;font-size:38px;opacity:.28}
+.brand-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:10px 0 4px}
+.brand-footer .fi{width:24px;height:24px;border-radius:7px}
+.brand-footer .fw{height:14px;width:auto;display:block}
+
+/* ---------------- EDITOR ---------------- */
+#editor,#collage{background:#08080d}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#12121b;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.top-title{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:2px;font-size:13px}
+.top-title img{width:24px;height:24px;border-radius:7px}
+.export-btn{padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));font-weight:800;font-size:13px;letter-spacing:.4px;color:#fff}
+.stage{position:relative;flex:none;height:44vh;min-height:220px;max-height:500px;display:flex;align-items:center;justify-content:center;background:#050509;margin:0 12px;border-radius:16px;border:1px solid #1b1b28;overflow:hidden}
+.stage canvas{max-width:100%;max-height:100%;display:block;background:#000;touch-action:none}
+.play-btn{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(10,10,16,.66);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;padding-left:4px}
+.play-btn.hidden{display:none}
+.time-badge{position:absolute;left:10px;bottom:10px;background:rgba(8,8,12,.68);border:1px solid rgba(255,255,255,.1);padding:4px 9px;border-radius:999px;font-size:11px;color:#ddd;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 8px;flex:none;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tool{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#12121b;color:#d8d8e6;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+.tool.active{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+.panel{flex:none;max-height:38vh;overflow-y:auto;margin:0 12px;padding:14px 14px 14px;background:#101018;border:1px solid #1e1e2e;border-radius:18px}
+.panel.hidden{display:none}
+.panel h3{margin:0 0 8px;font-size:13px;color:#c9c9da;font-weight:700;letter-spacing:.4px}
+.panel h3.sub{margin-top:14px}
+.panel .hint{font-size:11.5px;color:#8c8ca2;margin:8px 0 0;line-height:1.4}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row>label{font-size:11.5px;color:#a9a9bf;width:54px;flex:none}
+.row input[type=range]{flex:1;accent-color:var(--acc);height:24px;min-width:0}
+.row .val{font-size:11.5px;color:#d8d8e6;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:12px;border:1px solid #29293c;background:#161622;font-size:12px;font-weight:600;color:#d8d8e6}
+.chip.active{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fx-grid .chip{text-align:center;padding:10px 4px}
+textarea{width:100%;background:#0b0b12;border:1px solid #2a2a3c;border-radius:12px;color:#fff;padding:10px 12px;font:inherit;font-size:14px;outline:none;resize:none;min-height:50px}
+input[type=color]{width:44px;height:34px;border:1px solid #2a2a3c;border-radius:10px;background:#0b0b12;padding:2px}
+input[type=file]{display:none}
+.btn{padding:11px 16px;border-radius:12px;border:1px solid #2a2a3c;background:#161622;font-weight:700;font-size:13px;color:#eee}
+.btn.small{padding:8px 12px;font-size:12px}
+.btn.accent{border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.editor-foot{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 0 max(8px,env(safe-area-inset-bottom));flex:none;margin-top:auto;opacity:.72;font-size:10px;letter-spacing:3px;font-weight:800;color:#b9b9cc}
+.editor-foot img{width:18px;height:18px;border-radius:5px}
+
+/* ---------------- COLLAGE ---------------- */
+.collage-panel{margin:12px;padding:12px 14px;background:#101018;border:1px solid #1e1e2e;border-radius:18px;overflow-y:auto;flex:1;min-height:0}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #3a3a52;flex:none}
+.swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+.collage-panel .row{align-items:flex-start}
+.collage-panel .row>label{padding-top:8px}
+
+/* ---------------- OVERLAYS ---------------- */
+.overlay{position:fixed;inset:0;background:rgba(4,4,8,.84);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.overlay.hidden{display:none}
+.sheet{width:100%;max-width:400px;background:#11111b;border:1px solid #262638;border-radius:22px;padding:20px;text-align:center;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 14px;font-size:17px}
+.progress{height:10px;border-radius:999px;background:#1e1e2e;overflow:hidden;margin:16px 0 10px}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .15s linear}
+#result-preview video,#result-preview img{max-width:100%;max-height:42vh;border-radius:14px;display:block;margin:0 auto;background:#000}
+.sheet .btn{display:inline-block;width:100%;margin-top:10px;text-decoration:none}
+.sheet .btn.hidden{display:none}
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,10px);background:rgba(18,18,28,.95);border:1px solid #33334a;color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:all .2s;z-index:80;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5cff"/><stop offset=".45" stop-color="#9b3dff"/><stop offset=".78" stop-color="#ff3d9a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+<symbol id="vlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#vg)"/><path d="M24 18.5v27l24-13.5z" fill="#fff"/><circle cx="48" cy="13" r="4" fill="#fff" opacity=".55"/><path d="M12 50c5 5 12 7 20 6" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/></symbol>
+</defs></svg>
 <div id="app">
 
-  <!-- ============ HOME ============ -->
-  <section id="screen-home" class="screen active">
-    <div class="home-inner">
-      <header class="home-head">
-        <h1>VINGO</h1>
-        <p>ULTIMATE CREATOR STUDIO</p>
-      </header>
-
-      <div class="home-actions">
-        <button class="btn big" id="btn-new-video">＋ NEW VIDEO</button>
-        <button class="btn big" id="btn-new-photo">▧ PHOTO EDITOR</button>
-        <button class="btn big" id="btn-settings">⚙ SETTINGS</button>
-      </div>
-
-      <h2 class="section-title">ALL FEATURES</h2>
-      <div id="features-grid" class="features-grid"></div>
-      <p class="home-foot">Everything runs on your phone, right in the browser. Nothing is uploaded.</p>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="stars" aria-hidden="true">
+      <svg class="s1" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
+      <svg class="s2" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
+      <svg class="s3" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
+      <svg class="s4" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
+      <svg class="s5" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
+      <svg class="s6" viewBox="0 0 40 40"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14"/></svg>
     </div>
-  </section>
-
-  <!-- ============ VIDEO EDITOR ============ -->
-  <section id="screen-video" class="screen">
-    <header class="editor-head">
-      <button id="v-back" class="ghost">← BACK</button>
-      <span class="editor-title">VINGO EDITOR</span>
-      <button id="v-export-top" class="ghost accent">EXPORT</button>
+    <header class="home-head">
+      <div class="home-brand">
+        <svg class="h-logo" viewBox="0 0 64 64" aria-label="Vingo logo"><use href="#vlogo"/></svg>
+        <span class="h-word">VINGO</span>
+      </div>
     </header>
-
-    <div class="stage-wrap">
-      <canvas id="video-canvas"></canvas>
-      <div id="v-empty" class="stage-empty">NO VIDEO</div>
-      <button id="v-playbtn" class="play-fab hidden" aria-label="Play">▶</button>
-    </div>
-
-    <div class="timeline" id="v-timeline">
-      <div class="tl-row">
-        <span class="tl-tag">TRIM</span>
-        <span class="tl-time" id="v-time">0:00 / 0:00</span>
+    <main class="home-body">
+      <h2 class="sec-title">Create New</h2>
+      <div class="create-card">
+        <button class="create-item" id="add-video" aria-label="Add video">
+          <span class="create-circle"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span>
+          <span class="create-label">Video</span>
+        </button>
+        <button class="create-item" id="add-photo" aria-label="Add photo">
+          <span class="create-circle"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18"/></svg></span>
+          <span class="create-label">Photo</span>
+        </button>
+        <button class="create-item" id="add-collage" aria-label="Create collage">
+          <span class="create-circle"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M12 12h9"/></svg></span>
+          <span class="create-label">Collage</span>
+        </button>
       </div>
-      <div class="tl-slider">
-        <label class="tl-mini">START</label>
-        <input type="range" id="v-trim-start" min="0" max="10" step="0.05" value="0">
-        <span class="tl-val" id="v-trim-start-val">0:00.0</span>
+      <div class="news-head"><h2 class="sec-title">What's New</h2></div>
+      <div class="news-row">
+        <button class="news-card nc1" data-preset="effects">
+          <span class="deco">3D</span>
+          <strong>3D EFFECTS</strong><em>Tap to try</em>
+        </button>
+        <button class="news-card nc2" data-preset="music">
+          <span class="deco">♪</span>
+          <strong>MUSIC &amp; BEATS</strong><em>Tap to try</em>
+        </button>
+        <button class="news-card nc3" data-preset="filters">
+          <span class="deco">NEW</span>
+          <strong>FILTERS</strong><em>Tap to try</em>
+        </button>
       </div>
-      <div class="tl-slider">
-        <label class="tl-mini">END</label>
-        <input type="range" id="v-trim-end" min="0" max="10" step="0.05" value="10">
-        <span class="tl-val" id="v-trim-end-val">0:10.0</span>
-      </div>
-    </div>
-
-    <div class="toolgrid" id="v-toolgrid"></div>
-    <div class="panel" id="v-panel"></div>
+    </main>
+    <footer class="brand-footer"><svg class="fi" viewBox="0 0 64 64"><use href="#vlogo"/></svg><span class="fw">VINGO</span></footer>
   </section>
 
-  <!-- ============ PHOTO EDITOR ============ -->
-  <section id="screen-photo" class="screen">
-    <header class="editor-head">
-      <button id="p-back" class="ghost">← BACK</button>
-      <span class="editor-title">VINGO PHOTO</span>
-      <button id="p-export-top" class="ghost accent">EXPORT</button>
+  <!-- EDITOR -->
+  <section id="editor" class="screen">
+    <header class="topbar">
+      <button id="back-btn" class="icon-btn" aria-label="Back">←</button>
+      <div class="top-title"><svg class="mini-logo" viewBox="0 0 64 64"><use href="#vlogo"/></svg><span>VINGO</span></div>
+      <button id="export-btn" class="export-btn">Export</button>
     </header>
-
-    <div class="stage-wrap">
-      <canvas id="photo-canvas"></canvas>
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+      <button id="play-btn" class="play-btn" aria-label="Play">▶</button>
+      <div id="time-badge" class="time-badge">0:00 / 0:00</div>
     </div>
-
-    <div class="toolgrid" id="p-toolgrid"></div>
-    <div class="panel" id="p-panel"></div>
+    <div id="tools" class="tools"></div>
+    <div id="panel" class="panel hidden"></div>
+    <footer class="editor-foot"><svg class="ef-logo" viewBox="0 0 64 64"><use href="#vlogo"/></svg><span>VINGO</span></footer>
   </section>
 
-  <!-- ============ SETTINGS ============ -->
-  <section id="screen-settings" class="screen">
-    <header class="editor-head">
-      <button id="s-back" class="ghost">← BACK</button>
-      <span class="editor-title">SETTINGS</span>
-      <span class="ghost hidden">·</span>
+  <!-- COLLAGE -->
+  <section id="collage" class="screen">
+    <header class="topbar">
+      <button id="c-back" class="icon-btn" aria-label="Back">←</button>
+      <div class="top-title"><svg class="mini-logo" viewBox="0 0 64 64"><use href="#vlogo"/></svg><span>COLLAGE</span></div>
+      <button id="c-export" class="export-btn">Export</button>
     </header>
-    <div class="settings-body">
-      <div class="card">
-        <h3>Export quality</h3>
-        <div class="chip-row" id="set-quality">
-          <button class="chip" data-v="720">720p</button>
-          <button class="chip" data-v="1080">1080p</button>
-        </div>
-        <p class="hint">720p is faster on phones. 1080p is sharper but slower to export.</p>
-      </div>
-      <div class="card">
-        <h3>Frame rate</h3>
-        <div class="chip-row" id="set-fps">
-          <button class="chip" data-v="24">24 fps</button>
-          <button class="chip" data-v="30">30 fps</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Photo export format</h3>
-        <div class="chip-row" id="set-photoformat">
-          <button class="chip" data-v="png">PNG</button>
-          <button class="chip" data-v="jpeg">JPG</button>
-        </div>
-      </div>
-      <button class="btn big" id="set-save">SAVE SETTINGS</button>
+    <div class="stage">
+      <canvas id="collage-canvas"></canvas>
+      <div id="collage-badge" class="time-badge">0 photos</div>
     </div>
+    <div class="collage-panel">
+      <h3>Layout</h3>
+      <div class="chips" id="c-layouts">
+        <button class="chip active" data-layout="grid">Grid</button>
+        <button class="chip" data-layout="cols">Columns</button>
+        <button class="chip" data-layout="rows">Rows</button>
+      </div>
+      <div class="row" style="margin-top:12px"><label>Gap</label><input id="c-gap" type="range" min="0" max="40" step="1" value="12"><span class="val" id="c-gapv">12</span></div>
+      <h3 style="margin-top:8px">Background</h3>
+      <div class="chips" id="c-colors">
+        <button class="swatch active" data-bg="#ffffff" style="background:#ffffff" aria-label="White"></button>
+        <button class="swatch" data-bg="#0b0b0f" style="background:#0b0b0f" aria-label="Black"></button>
+        <button class="swatch" data-bg="#ffd6e7" style="background:#ffd6e7" aria-label="Pink"></button>
+        <button class="swatch" data-bg="#cfe8ff" style="background:#cfe8ff" aria-label="Blue"></button>
+        <button class="swatch" data-bg="#ffe9b8" style="background:#ffe9b8" aria-label="Cream"></button>
+      </div>
+      <div class="btn-row"><button class="btn small" id="c-change">Change photos</button></div>
+    </div>
+    <footer class="editor-foot"><svg class="ef-logo" viewBox="0 0 64 64"><use href="#vlogo"/></svg><span>VINGO</span></footer>
   </section>
 
-  <!-- ============ EXPORT OVERLAY ============ -->
-  <div id="export-overlay" class="overlay hidden">
-    <div class="overlay-box">
-      <h2 id="export-title">EXPORTING…</h2>
-      <div class="progress"><div id="export-bar" class="progress-bar"></div></div>
-      <p id="export-status" class="hint">Keep this screen open while Vingo records your video.</p>
-      <button class="btn" id="export-cancel">CANCEL</button>
+  <!-- EXPORT PROGRESS -->
+  <div id="progress-overlay" class="overlay hidden">
+    <div class="sheet">
+      <h2 id="progress-title">Exporting…</h2>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <p id="progress-status" style="font-size:12px;color:#9a9ab0;margin:0">Keep this screen open.</p>
+      <button class="btn" id="progress-cancel">Cancel</button>
     </div>
   </div>
 
-  <!-- ============ RESULT OVERLAY ============ -->
+  <!-- RESULT -->
   <div id="result-overlay" class="overlay hidden">
-    <div class="overlay-box wide">
-      <h2>READY</h2>
+    <div class="sheet">
+      <h2>Ready</h2>
       <div id="result-preview"></div>
-      <p id="result-info" class="hint"></p>
-      <a id="result-download" class="btn big accent-bg" download>⬇ DOWNLOAD</a>
-      <button class="btn" id="result-close">DONE</button>
+      <p id="result-info" style="font-size:12px;color:#9a9ab0;margin:10px 0 0"></p>
+      <a id="download-btn" class="btn accent" download>Download</a>
+      <button id="share-btn" class="btn hidden">Share</button>
+      <button id="done-btn" class="btn">Done</button>
     </div>
   </div>
 
-  <div id="toast"></div>
-
-  <input type="file" id="video-input" accept="video/*" hidden>
-  <input type="file" id="photo-input" accept="image/*" hidden>
-  <input type="file" id="photo2-input" accept="image/*" hidden>
-  <input type="file" id="audio-input" accept="audio/*" hidden>
+  <div id="toast" class="toast"></div>
 </div>
 
-<script src="js/core.js"></script>
-<script src="js/editor.js"></script>
-<script src="js/panels.js"></script>
-<script src="js/export.js"></script>
+<input type="file" id="file-video" accept="video/*">
+<input type="file" id="file-photo" accept="image/*">
+<input type="file" id="file-collage" accept="image/*" multiple>
+<input type="file" id="file-music" accept="audio/*">
+<video id="video-el" playsinline preload="auto" style="position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none"></video>
+<audio id="music-el" preload="auto" loop style="display:none"></audio>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= Helpers ================= */
+var $ = function (id) { return document.getElementById(id); };
+var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+var fmt = function (s) { if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s / 60), sec = Math.floor(s % 60); return m + ':' + String(sec).padStart(2, '0'); };
+var fmtBytes = function (n) { if (n < 1048576) return Math.max(1, Math.round(n / 1024)) + ' KB'; return (n / 1048576).toFixed(1) + ' MB'; };
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var rnd = function (n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 1900); }
+function showScreen(name) { $$('.screen').forEach(function (s) { s.classList.toggle('active', s.id === name); }); state.screen = name; }
+
+var videoEl = $('video-el'), musicEl = $('music-el'), canvas = $('canvas'), ctx = canvas.getContext('2d');
+var cCanvas = $('collage-canvas'), cCtx = cCanvas.getContext('2d');
+
+/* ================= Data ================= */
+var FILTERS = [
+  { name: 'Original', css: 'none' },
+  { name: 'Vivid', css: 'saturate(1.45) contrast(1.12) brightness(1.04)' },
+  { name: 'Cinematic', css: 'contrast(1.18) saturate(0.92) brightness(0.98)', tint: { color: '#0b3d5c', alpha: 0.14, op: 'soft-light' } },
+  { name: 'Warm', css: 'sepia(.16) saturate(1.2) brightness(1.05)', tint: { color: '#ff8a3d', alpha: 0.10, op: 'soft-light' } },
+  { name: 'Cool', css: 'saturate(1.05) brightness(1.02)', tint: { color: '#3d7bff', alpha: 0.13, op: 'soft-light' } },
+  { name: 'B&W', css: 'grayscale(1) contrast(1.15)' },
+  { name: 'Vintage', css: 'sepia(.55) contrast(1.05) saturate(.85)' },
+  { name: 'Fade', css: 'contrast(.9) brightness(1.08) saturate(.85)', tint: { color: '#ffffff', alpha: 0.08, op: 'screen' } },
+  { name: 'Dramatic', css: 'contrast(1.35) saturate(0.95) brightness(0.92)' }
+];
+var FX_2D = ['None', 'Glow', 'VHS', 'Glitch', 'Light Leak', 'Fire', 'Lightning', 'Sparkle', 'Film Grain'];
+var FX_3D = ['3D Tilt', '3D Flip', '3D Pop', '3D Zoom'];
+var ASPECTS = ['9:16', '16:9', '1:1', '4:5'];
+
+var state = {
+  screen: 'home', mode: 'video', aspect: '9:16',
+  playing: false, videoReady: false, imageReady: false,
+  duration: 0, trimStart: 0, trimEnd: 0, speed: 1,
+  filter: 'Original', effect: 'None',
+  crop: { zoom: 1, x: 0.5, y: 0.5 },
+  text: { content: '', size: 6, color: '#ffffff', x: 0.5, y: 0.82 },
+  videoVol: 100, musicVol: 80, music: null,
+  tool: null, pendingTool: null, exporting: false,
+  dirty: true, animT: 0, result: null,
+  collage: { images: [], layout: 'grid', gap: 12, bg: '#ffffff' }
+};
+
+var photoImg = null, currentPhotoUrl = null, currentVideoUrl = null, currentMusicUrl = null;
+var audioCtx = null, audioDest = null, videoSource = null, musicSource = null;
+var drag = null;
+
+/* ================= Loading media ================= */
+function cleanupUrls() {
+  if (currentVideoUrl) { try { URL.revokeObjectURL(currentVideoUrl); } catch (e) {} currentVideoUrl = null; }
+  if (currentPhotoUrl) { try { URL.revokeObjectURL(currentPhotoUrl); } catch (e) {} currentPhotoUrl = null; }
+  if (currentMusicUrl) { try { URL.revokeObjectURL(currentMusicUrl); } catch (e) {} currentMusicUrl = null; }
+}
+function resetProject() {
+  pausePlayback();
+  state.playing = false; state.exporting = false;
+  state.filter = 'Original'; state.effect = 'None'; state.speed = 1;
+  state.crop = { zoom: 1, x: 0.5, y: 0.5 };
+  state.text = { content: '', size: 6, color: '#ffffff', x: 0.5, y: 0.82 };
+  state.videoVol = 100; state.musicVol = 80; state.music = null;
+  state.trimStart = 0; state.trimEnd = 0; state.duration = 0;
+  state.videoReady = false; state.imageReady = false; state.dirty = true;
+  state.tool = null;
+  try { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); } catch (e) {}
+  try { musicEl.pause(); musicEl.removeAttribute('src'); musicEl.load(); } catch (e) {}
+  photoImg = null;
+  cleanupUrls();
+}
+
+function waitEvent(el, ev, timeout) {
+  return new Promise(function (res, rej) {
+    var done = false;
+    var cleanup = function () { el.removeEventListener(ev, on); el.removeEventListener('error', onErr); clearTimeout(tm); };
+    var on = function () { if (done) return; done = true; cleanup(); res(); };
+    var onErr = function () { if (done) return; done = true; cleanup(); rej(new Error('media error')); };
+    var tm = setTimeout(function () { if (done) return; done = true; cleanup(); rej(new Error('timeout')); }, timeout);
+    el.addEventListener(ev, on); el.addEventListener('error', onErr);
+  });
+}
+function fixDuration(v) {
+  return new Promise(function (res) {
+    var done = false;
+    var finish = function (d) {
+      if (done) return; done = true;
+      v.removeEventListener('timeupdate', onTU); clearTimeout(tm);
+      try { v.currentTime = 0; } catch (e) {}
+      res(isFinite(d) && d > 0 ? d : 20);
+    };
+    var onTU = function () { if (v.duration && isFinite(v.duration)) finish(v.duration); };
+    v.addEventListener('timeupdate', onTU);
+    try { v.currentTime = 1e101; } catch (e) {}
+    var tm = setTimeout(function () { finish(v.duration); }, 1600);
+  });
+}
+
+async function loadVideo(file) {
+  resetProject();
+  state.mode = 'video';
+  currentVideoUrl = URL.createObjectURL(file);
+  videoEl.src = currentVideoUrl;
+  videoEl.load();
+  try {
+    await waitEvent(videoEl, 'loadedmetadata', 9000);
+    var dur = videoEl.duration;
+    if (!isFinite(dur) || dur <= 0) dur = await fixDuration(videoEl);
+    state.duration = Math.max(0.2, dur);
+    state.trimStart = 0; state.trimEnd = state.duration;
+    state.aspect = (videoEl.videoWidth >= videoEl.videoHeight) ? '16:9' : '9:16';
+    state.videoReady = true; state.dirty = true;
+    setCanvasSize();
+    try { videoEl.currentTime = Math.min(0.05, state.duration / 2); } catch (e) {}
+    showScreen('editor');
+    $('play-btn').classList.remove('hidden');
+    if (state.pendingTool) { state.tool = state.pendingTool; state.pendingTool = null; }
+    renderTools(); renderPanel(state.tool);
+    updateTimeUI();
+  } catch (e) {
+    toast('Could not load this video');
+  }
+}
+
+function loadPhoto(file) {
+  resetProject();
+  state.mode = 'photo';
+  currentPhotoUrl = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function () {
+    photoImg = img; state.imageReady = true; state.dirty = true;
+    state.aspect = (img.naturalWidth >= img.naturalHeight) ? '16:9' : '9:16';
+    setCanvasSize();
+    showScreen('editor');
+    $('play-btn').classList.add('hidden');
+    if (state.pendingTool) { state.tool = state.pendingTool; state.pendingTool = null; }
+    renderTools(); renderPanel(state.tool);
+  };
+  img.onerror = function () { toast('Could not load this photo'); };
+  img.src = currentPhotoUrl;
+}
+
+/* ================= Canvas & drawing ================= */
+function canvasDims() {
+  var p = String(state.aspect || '9:16').split(':');
+  var aw = Number(p[0]) || 9, ah = Number(p[1]) || 16;
+  var base = state.mode === 'photo' ? 1080 : 720;
+  if (aw >= ah) return [Math.round(base * aw / ah), base];
+  return [base, Math.round(base * ah / aw)];
+}
+function setCanvasSize() {
+  var d = canvasDims();
+  if (canvas.width !== d[0] || canvas.height !== d[1]) { canvas.width = d[0]; canvas.height = d[1]; }
+}
+
+function srcReady() {
+  if (state.mode === 'video') return state.videoReady && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
+  return state.imageReady && photoImg && photoImg.complete && photoImg.naturalWidth > 0;
+}
+
+function drawMedia(W, H) {
+  var sw, sh;
+  if (state.mode === 'video') { sw = videoEl.videoWidth; sh = videoEl.videoHeight; }
+  else { if (!photoImg) return; sw = photoImg.naturalWidth; sh = photoImg.naturalHeight; }
+  if (!sw || !sh) return;
+  var cover = Math.max(W / sw, H / sh);
+  var sc = cover * (state.crop.zoom || 1);
+  var dw = sw * sc, dh = sh * sc;
+  var dx = (W - dw) * state.crop.x, dy = (H - dh) * state.crop.y;
+  var f = FILTERS[0];
+  for (var i = 0; i < FILTERS.length; i++) if (FILTERS[i].name === state.filter) f = FILTERS[i];
+  ctx.save();
+  if (f.css && f.css !== 'none' && 'filter' in ctx) ctx.filter = f.css;
+  try {
+    if (state.mode === 'video') ctx.drawImage(videoEl, dx, dy, dw, dh);
+    else ctx.drawImage(photoImg, dx, dy, dw, dh);
+  } catch (e) {}
+  ctx.restore();
+  if (f.tint) {
+    ctx.save();
+    ctx.globalCompositeOperation = f.tint.op;
+    ctx.globalAlpha = f.tint.alpha;
+    ctx.fillStyle = f.tint.color;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+}
+
+function draw3DShine(W, H, t) {
+  var x = (Math.sin(t * 1.3) * 0.5 + 0.5) * W;
+  var g = ctx.createLinearGradient(x - W * 0.35, 0, x + W * 0.1, H);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(0.5, 'rgba(255,255,255,0.10)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
+function star4(x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.28, y - s * 0.28); ctx.lineTo(x + s, y);
+  ctx.lineTo(x + s * 0.28, y + s * 0.28); ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.28, y + s * 0.28);
+  ctx.lineTo(x - s, y); ctx.lineTo(x - s * 0.28, y - s * 0.28); ctx.closePath(); ctx.fill();
+}
+
+function drawOverlayEffect(W, H, t, fx) {
+  if (fx === 'None') return;
+  if (fx.indexOf('3D') === 0) { draw3DShine(W, H, t); return; }
+  var i, y, x;
+  if (fx === 'Glow') {
+    var g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, W * 0.72);
+    g.addColorStop(0, 'rgba(255,255,255,0.30)'); g.addColorStop(0.55, 'rgba(255,220,180,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } else if (fx === 'VHS') {
+    ctx.save();
+    ctx.globalAlpha = 0.20; ctx.fillStyle = '#000';
+    for (y = (t * 40) % 4; y < H; y += 4) ctx.fillRect(0, y, W, 1.4);
+    ctx.globalAlpha = 0.14;
+    var step = Math.floor(t * 12);
+    for (i = 0; i < 26; i++) {
+      y = rnd(i * 3.1 + step) * H;
+      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.7)' : 'rgba(255,60,90,.6)';
+      ctx.fillRect(rnd(i + step) * W, y, 40 + rnd(i * 7) * 180, 1.5);
+    }
+    var rg = ctx.createLinearGradient(0, 0, W, 0);
+    rg.addColorStop(0, 'rgba(255,0,80,0.10)'); rg.addColorStop(0.5, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,255,255,0.10)');
+    ctx.globalAlpha = 1; ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  } else if (fx === 'Glitch') {
+    var st = Math.floor(t * 10);
+    ctx.save();
+    for (i = 0; i < 4; i++) {
+      y = rnd(st * 7.3 + i) * H; var hh = H * (0.03 + rnd(st * 3.1 + i) * 0.06);
+      var dx = (rnd(st * 11.7 + i) - 0.5) * W * 0.12;
+      try { ctx.drawImage(ctx.canvas, 0, y, W, hh, dx, y, W, hh); } catch (e) {}
+    }
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = 'rgba(255,0,80,0.12)'; ctx.fillRect((rnd(st) - 0.5) * W * 0.06, 0, W, H);
+    ctx.fillStyle = 'rgba(0,255,255,0.10)'; ctx.fillRect((rnd(st + 3.3) - 0.5) * W * 0.06, 0, W, H);
+    ctx.restore();
+  } else if (fx === 'Light Leak') {
+    var a = 0.34 + 0.16 * Math.sin(t * 1.3);
+    var lg = ctx.createLinearGradient(0, 0, W, H);
+    lg.addColorStop(0, 'rgba(255,130,60,' + a.toFixed(3) + ')');
+    lg.addColorStop(0.45, 'rgba(255,60,130,0.10)');
+    lg.addColorStop(1, 'rgba(255,215,120,' + (a * 0.55).toFixed(3) + ')');
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } else if (fx === 'Fire') {
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    var fg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+    fg.addColorStop(0, 'rgba(255,80,0,0)'); fg.addColorStop(0.55, 'rgba(255,90,0,0.36)'); fg.addColorStop(1, 'rgba(255,215,60,0.78)');
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (x = 0; x <= W; x += W / 12) {
+      var n = Math.sin(t * 4 + x * 0.02) * 0.5 + 0.5;
+      ctx.lineTo(x, H * (0.72 - n * 0.13));
+    }
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    for (i = 0; i < 26; i++) {
+      var p = (t * 0.5 + rnd(i)) % 1;
+      var ex = (rnd(i * 3.7) + Math.sin(t * 2 + i) * 0.02) * W;
+      var ey = H * (1 - p * 0.85);
+      var rr = Math.max(1, W * 0.004 * (1 - p * 0.6));
+      ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(rnd(i * 2.3) * 100)) + ',40,' + (0.85 * (1 - p)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(ex, ey, rr, 0, 6.3); ctx.fill();
+    }
+    ctx.restore();
+  } else if (fx === 'Lightning') {
+    var ph = t % 2.4, k = Math.floor(t / 2.4);
+    ctx.save();
+    if (ph < 0.16) { ctx.fillStyle = 'rgba(255,255,255,' + (0.65 * (1 - ph / 0.16)).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+    if (ph < 0.42) {
+      ctx.strokeStyle = 'rgba(220,240,255,0.92)'; ctx.lineWidth = Math.max(2, W * 0.008);
+      ctx.shadowColor = '#9fd8ff'; ctx.shadowBlur = 22;
+      ctx.beginPath();
+      var bx = W * (0.3 + 0.4 * rnd(k * 3.7)), by = 0;
+      ctx.moveTo(bx, by);
+      for (i = 1; i <= 6; i++) { bx += (rnd(i + k * 5.3) - 0.5) * W * 0.18; by = H * i / 6; ctx.lineTo(bx, by); }
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (fx === 'Sparkle') {
+    ctx.save();
+    for (i = 0; i < 16; i++) {
+      x = rnd(i * 2.3 + 1.1) * W; y = rnd(i * 4.7 + 2.9) * H;
+      var tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7);
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.55 * tw).toFixed(3) + ')';
+      star4(x, y, W * (0.004 + 0.008 * tw));
+    }
+    ctx.restore();
+  } else if (fx === 'Film Grain') {
+    ctx.save();
+    for (i = 0; i < 200; i++) {
+      var gx = Math.random() * W, gy = Math.random() * H, gs = Math.max(1, W * 0.0022);
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.12)';
+      ctx.fillRect(gx, gy, gs, gs);
+    }
+    ctx.restore();
+  }
+}
+
+function drawTextLayer(W, H) {
+  var t = state.text;
+  if (!t.content) return;
+  var lines = String(t.content).split('\n').slice(0, 5);
+  var px = Math.max(10, Math.round(H * (t.size / 100)));
+  ctx.save();
+  ctx.font = '800 ' + px + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  var lh = px * 1.15;
+  var startY = H * t.y - ((lines.length - 1) * lh) / 2;
+  for (var i = 0; i < lines.length; i++) {
+    var y = startY + i * lh;
+    ctx.lineWidth = Math.max(2, px * 0.16);
+    ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+    ctx.strokeText(lines[i], W * t.x, y);
+    ctx.fillStyle = t.color || '#ffffff';
+    ctx.fillText(lines[i], W * t.x, y);
+  }
+  ctx.restore();
+}
+
+function drawScene(t, forExport) {
+  if (!ctx) return;
+  var W = canvas.width, H = canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if ('filter' in ctx) ctx.filter = 'none';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (!srcReady()) return;
+  var fx = state.effect || 'None';
+  if (fx.indexOf('3D') === 0) {
+    ctx.save();
+    ctx.fillStyle = '#07070c'; ctx.fillRect(0, 0, W, H);
+    ctx.translate(W / 2, H / 2);
+    if (fx === '3D Tilt') {
+      var ang = Math.sin(t * 1.7) * 0.18, skew = Math.sin(t * 1.3) * 0.07;
+      ctx.transform(Math.cos(ang), skew, Math.sin(ang), 0.98, 0, 0);
+      ctx.scale(0.9, 0.9);
+    } else if (fx === '3D Flip') {
+      var sx = Math.max(0.16, Math.abs(Math.cos(t * 1.9)));
+      ctx.scale(sx, 0.94 + 0.03 * Math.sin(t * 2.2));
+    } else if (fx === '3D Pop') {
+      var s = 1 + 0.075 * Math.sin(t * 3);
+      ctx.scale(s, s);
+    } else if (fx === '3D Zoom') {
+      var sz = 1.16 + 0.14 * Math.sin(t * 1.5);
+      ctx.scale(sz, sz);
+    }
+    ctx.translate(-W / 2, -H / 2);
+    ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = W * 0.05; ctx.shadowOffsetY = H * 0.012;
+    drawMedia(W, H);
+    ctx.restore();
+  } else {
+    drawMedia(W, H);
+  }
+  drawOverlayEffect(W, H, t, fx);
+  drawTextLayer(W, H);
+}
+
+/* ================= Playback ================= */
+function updateTimeUI() {
+  if (state.mode === 'video') {
+    var total = Math.max(0, state.trimEnd - state.trimStart);
+    var cur = clamp(videoEl.currentTime - state.trimStart, 0, total);
+    $('time-badge').textContent = fmt(cur) + ' / ' + fmt(total);
+  } else {
+    $('time-badge').textContent = 'Photo';
+  }
+}
+
+async function startPlayback() {
+  if (state.mode !== 'video' || !state.videoReady) return;
+  if (audioCtx && audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (e) {} }
+  if (videoEl.currentTime < state.trimStart - 0.01 || videoEl.currentTime >= state.trimEnd - 0.03) {
+    videoEl.currentTime = state.trimStart;
+  }
+  videoEl.playbackRate = state.speed;
+  videoEl.volume = clamp(state.videoVol / 100, 0, 1);
+  try { await videoEl.play(); } catch (e) {}
+  if (state.music) {
+    try { musicEl.currentTime = 0; musicEl.volume = clamp(state.musicVol / 100, 0, 1); await musicEl.play(); } catch (e) {}
+  }
+  state.playing = true;
+  $('play-btn').classList.add('hidden');
+  state.dirty = true;
+}
+function pausePlayback() {
+  state.playing = false;
+  try { videoEl.pause(); } catch (e) {}
+  try { musicEl.pause(); } catch (e) {}
+  if (state.mode === 'video' && state.screen === 'editor' && !state.exporting) {
+    var pb = $('play-btn'); if (pb) pb.classList.remove('hidden');
+  }
+  state.dirty = true;
+}
+
+var lastTs = performance.now(), photoLast = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  var dt = Math.min(0.08, (now - lastTs) / 1000) || 0;
+  lastTs = now; state.animT += dt;
+  if (state.screen !== 'editor' || state.exporting) return;
+  if (state.mode === 'video') {
+    if (!state.videoReady) return;
+    if (state.playing) {
+      if (!state._loopLock && (videoEl.currentTime >= state.trimEnd - 0.02 || videoEl.ended)) {
+        state._loopLock = true;
+        try { videoEl.currentTime = state.trimStart; videoEl.play(); } catch (e) {}
+        if (state.music) { try { musicEl.currentTime = 0; } catch (e) {} }
+        setTimeout(function () { state._loopLock = false; }, 150);
+      }
+      drawScene(Math.max(0, videoEl.currentTime - state.trimStart), false);
+      updateTimeUI();
+    } else if (state.dirty) {
+      drawScene(Math.max(0, videoEl.currentTime - state.trimStart), false);
+      state.dirty = false;
+    }
+  } else if (state.mode === 'photo' && state.imageReady) {
+    var animated = ['3D Tilt', '3D Flip', '3D Pop', '3D Zoom', 'Fire', 'Lightning', 'Sparkle', 'Glitch', 'VHS', 'Light Leak', 'Film Grain'].indexOf(state.effect) >= 0;
+    if (animated) {
+      if (now - photoLast > 45) { photoLast = now; drawScene(state.animT, false); }
+    } else if (state.dirty) {
+      drawScene(0.35, false); state.dirty = false;
+    }
+  }
+}
+
+/* ================= Tools & panels ================= */
+var TOOLS_VIDEO = [['trim', 'Trim'], ['speed', 'Speed'], ['filters', 'Filters'], ['effects', 'Effects'], ['text', 'Text'], ['music', 'Music'], ['crop', 'Crop']];
+var TOOLS_PHOTO = [['filters', 'Filters'], ['effects', 'Effects'], ['text', 'Text'], ['crop', 'Crop']];
+
+function renderTools() {
+  var list = state.mode === 'video' ? TOOLS_VIDEO : TOOLS_PHOTO;
+  $('tools').innerHTML = list.map(function (t) {
+    return '<button class="tool' + (state.tool === t[0] ? ' active' : '') + '" data-tool="' + t[0] + '">' + t[1] + '</button>';
+  }).join('');
+  $$('.tool', $('tools')).forEach(function (b) {
+    b.onclick = function () {
+      var t = b.dataset.tool;
+      state.tool = (state.tool === t) ? null : t;
+      renderTools(); renderPanel(state.tool);
+    };
+  });
+}
+
+function renderPanel(tool) {
+  var p = $('panel');
+  if (!tool) { p.classList.add('hidden'); p.innerHTML = ''; return; }
+  p.classList.remove('hidden');
+  if (tool === 'trim') p.innerHTML = panelTrim();
+  else if (tool === 'speed') p.innerHTML = panelSpeed();
+  else if (tool === 'filters') p.innerHTML = panelFilters();
+  else if (tool === 'effects') p.innerHTML = panelEffects();
+  else if (tool === 'text') p.innerHTML = panelText();
+  else if (tool === 'music') p.innerHTML = panelMusic();
+  else if (tool === 'crop') p.innerHTML = panelCrop();
+  bindPanel(tool);
+}
+
+function panelTrim() {
+  var dur = state.duration || 1;
+  return '<h3>Trim / Cut</h3>' +
+    '<div class="row"><label>Start</label><input id="p-tstart" type="range" min="0" max="' + dur + '" step="0.05" value="' + state.trimStart + '"><span class="val" id="p-tstartv">' + fmt(state.trimStart) + '</span></div>' +
+    '<div class="row"><label>End</label><input id="p-tend" type="range" min="0" max="' + dur + '" step="0.05" value="' + state.trimEnd + '"><span class="val" id="p-tendv">' + fmt(state.trimEnd) + '</span></div>' +
+    '<div class="btn-row"><button class="btn small" id="p-start-here">Start here</button><button class="btn small" id="p-end-here">End here</button><button class="btn small" id="p-reset-trim">Full video</button></div>' +
+    '<p class="hint">Press play, pause where you want to cut, then tap Start here or End here.</p>';
+}
+function panelSpeed() {
+  var opts = [0.5, 1, 1.5, 2, 3];
+  var out = Math.max(0, state.trimEnd - state.trimStart) / state.speed;
+  return '<h3>Speed</h3><div class="chips" id="p-speed">' + opts.map(function (v) {
+    return '<button class="chip' + (state.speed === v ? ' active' : '') + '" data-speed="' + v + '">' + v + 'x</button>';
+  }).join('') + '</div><p class="hint" id="p-speed-info">Output length: ' + fmt(out) + '</p>';
+}
+function panelFilters() {
+  return '<h3>Filters</h3><div class="chips">' + FILTERS.map(function (f) {
+    return '<button class="chip' + (state.filter === f.name ? ' active' : '') + '" data-filter="' + f.name + '">' + f.name + '</button>';
+  }).join('') + '</div>';
+}
+function panelEffects() {
+  return '<h3>Effects</h3><div class="fx-grid">' + FX_2D.map(function (f) {
+    return '<button class="chip' + (state.effect === f ? ' active' : '') + '" data-effect="' + f + '">' + f + '</button>';
+  }).join('') + '</div><h3 class="sub">3D Effects</h3><div class="fx-grid">' + FX_3D.map(function (f) {
+    return '<button class="chip' + (state.effect === f ? ' active' : '') + '" data-effect="' + f + '">' + f + '</button>';
+  }).join('') + '</div>';
+}
+function panelText() {
+  var t = state.text;
+  return '<h3>Text</h3>' +
+    '<textarea id="p-text" placeholder="Type text on your video…">' + esc(t.content) + '</textarea>' +
+    '<div class="row"><label>Size</label><input id="p-tsize" type="range" min="2" max="14" step="0.5" value="' + t.size + '"><span class="val" id="p-tsizev">' + t.size + '</span></div>' +
+    '<div class="row"><label>Color</label><input id="p-tcolor" type="color" value="' + t.color + '"><span class="hint" style="margin:0">Drag text on the preview to move it</span></div>' +
+    '<div class="btn-row"><button class="btn small" id="p-tclear">Clear text</button></div>';
+}
+function panelMusic() {
+  return '<h3>Music &amp; Sound</h3>' +
+    '<div class="btn-row" style="margin-top:0"><button class="btn small" id="p-music">' + (state.music ? 'Change music' : 'Choose music') + '</button>' + (state.music ? '<button class="btn small" id="p-music-rm">Remove</button>' : '') + '</div>' +
+    (state.music ? '<p class="hint">♪ ' + esc(state.music.name) + '</p>' : '') +
+    '<div class="row"><label>Video</label><input id="p-vvol" type="range" min="0" max="100" value="' + state.videoVol + '"><span class="val" id="p-vvolv">' + state.videoVol + '%</span></div>' +
+    '<div class="row"><label>Music</label><input id="p-mvol" type="range" min="0" max="100" value="' + state.musicVol + '"><span class="val" id="p-mvolv">' + state.musicVol + '%</span></div>';
+}
+function panelCrop() {
+  return '<h3>Crop</h3><div class="chips">' + ASPECTS.map(function (a) {
+    return '<button class="chip' + (state.aspect === a ? ' active' : '') + '" data-aspect="' + a + '">' + a + '</button>';
+  }).join('') + '</div>' +
+    '<div class="row"><label>Zoom</label><input id="p-zoom" type="range" min="1" max="3" step="0.01" value="' + state.crop.zoom + '"><span class="val" id="p-zoomv">' + state.crop.zoom.toFixed(2) + 'x</span></div>' +
+    '<div class="row"><label>Move X</label><input id="p-cx" type="range" min="0" max="1" step="0.01" value="' + state.crop.x + '"></div>' +
+    '<div class="row"><label>Move Y</label><input id="p-cy" type="range" min="0" max="1" step="0.01" value="' + state.crop.y + '"></div>' +
+    '<div class="btn-row"><button class="btn small" id="p-crop-reset">Reset crop</button></div>' +
+    '<p class="hint">Drag the preview to move the crop area.</p>';
+}
+
+function updateTrimInputs() {
+  var s = $('p-tstart'), e = $('p-tend');
+  if (s) { s.value = state.trimStart; $('p-tstartv').textContent = fmt(state.trimStart); }
+  if (e) { e.value = state.trimEnd; $('p-tendv').textContent = fmt(state.trimEnd); }
+}
+
+function bindPanel(tool) {
+  if (tool === 'trim') {
+    $('p-tstart').oninput = function (e) {
+      state.trimStart = clamp(parseFloat(e.target.value), 0, Math.max(0, state.trimEnd - 0.1));
+      e.target.value = state.trimStart; $('p-tstartv').textContent = fmt(state.trimStart);
+      if (videoEl.currentTime < state.trimStart) { try { videoEl.currentTime = state.trimStart; } catch (err) {} }
+      state.dirty = true; updateTimeUI();
+    };
+    $('p-tend').oninput = function (e) {
+      state.trimEnd = clamp(parseFloat(e.target.value), state.trimStart + 0.1, state.duration);
+      e.target.value = state.trimEnd; $('p-tendv').textContent = fmt(state.trimEnd);
+      if (videoEl.currentTime > state.trimEnd) { try { videoEl.currentTime = state.trimEnd; } catch (err) {} }
+      state.dirty = true; updateTimeUI();
+    };
+    $('p-start-here').onclick = function () {
+      state.trimStart = clamp(videoEl.currentTime, 0, Math.max(0, state.trimEnd - 0.1));
+      updateTrimInputs(); state.dirty = true; updateTimeUI(); toast('Cut start set');
+    };
+    $('p-end-here').onclick = function () {
+      state.trimEnd = clamp(videoEl.currentTime, state.trimStart + 0.1, state.duration);
+      updateTrimInputs(); state.dirty = true; updateTimeUI(); toast('Cut end set');
+    };
+    $('p-reset-trim').onclick = function () {
+      state.trimStart = 0; state.trimEnd = state.duration;
+      updateTrimInputs(); state.dirty = true; updateTimeUI();
+    };
+  } else if (tool === 'speed') {
+    $$('[data-speed]', $('panel')).forEach(function (b) {
+      b.onclick = function () {
+        state.speed = parseFloat(b.dataset.speed);
+        videoEl.playbackRate = state.speed;
+        $$('[data-speed]', $('panel')).forEach(function (x) { x.classList.toggle('active', x === b); });
+        var out = Math.max(0, state.trimEnd - state.trimStart) / state.speed;
+        var info = $('p-speed-info'); if (info) info.textContent = 'Output length: ' + fmt(out);
+        state.dirty = true;
+      };
+    });
+  } else if (tool === 'filters') {
+    $$('[data-filter]', $('panel')).forEach(function (b) {
+      b.onclick = function () {
+        state.filter = b.dataset.filter;
+        $$('[data-filter]', $('panel')).forEach(function (x) { x.classList.toggle('active', x === b); });
+        state.dirty = true; if (state.mode === 'photo') { drawScene(0.35, false); state.dirty = false; }
+      };
+    });
+  } else if (tool === 'effects') {
+    $$('[data-effect]', $('panel')).forEach(function (b) {
+      b.onclick = function () {
+        state.effect = b.dataset.effect;
+        $$('[data-effect]', $('panel')).forEach(function (x) { x.classList.toggle('active', x === b); });
+        state.dirty = true; if (state.mode === 'photo') { drawScene(0.35, false); state.dirty = false; }
+      };
+    });
+  } else if (tool === 'text') {
+    $('p-text').oninput = function (e) { state.text.content = e.target.value; state.dirty = true; if (state.mode === 'photo') state.photoTextDirty = true; };
+    $('p-tsize').oninput = function (e) { state.text.size = parseFloat(e.target.value); $('p-tsizev').textContent = state.text.size; state.dirty = true; };
+    $('p-tcolor').oninput = function (e) { state.text.color = e.target.value; state.dirty = true; };
+    $('p-tclear').onclick = function () { state.text.content = ''; $('p-text').value = ''; state.dirty = true; };
+  } else if (tool === 'music') {
+    $('p-music').onclick = function () { $('file-music').value = ''; $('file-music').click(); };
+    var rm = $('p-music-rm');
+    if (rm) rm.onclick = function () {
+      state.music = null; try { musicEl.pause(); musicEl.removeAttribute('src'); musicEl.load(); } catch (e) {}
+      if (currentMusicUrl) { try { URL.revokeObjectURL(currentMusicUrl); } catch (e) {} currentMusicUrl = null; }
+      renderPanel('music');
+    };
+    $('p-vvol').oninput = function (e) { state.videoVol = parseInt(e.target.value, 10); $('p-vvolv').textContent = state.videoVol + '%'; videoEl.volume = clamp(state.videoVol / 100, 0, 1); };
+    $('p-mvol').oninput = function (e) { state.musicVol = parseInt(e.target.value, 10); $('p-mvolv').textContent = state.musicVol + '%'; musicEl.volume = clamp(state.musicVol / 100, 0, 1); };
+  } else if (tool === 'crop') {
+    $$('[data-aspect]', $('panel')).forEach(function (b) {
+      b.onclick = function () {
+        state.aspect = b.dataset.aspect; setCanvasSize(); state.dirty = true;
+        renderPanel('crop'); drawScene(state.mode === 'video' ? Math.max(0, videoEl.currentTime - state.trimStart) : 0.35, false); state.dirty = false;
+      };
+    });
+    $('p-zoom').oninput = function (e) { state.crop.zoom = parseFloat(e.target.value); $('p-zoomv').textContent = state.crop.zoom.toFixed(2) + 'x'; state.dirty = true; };
+    $('p-cx').oninput = function (e) { state.crop.x = parseFloat(e.target.value); state.dirty = true; };
+    $('p-cy').oninput = function (e) { state.crop.y = parseFloat(e.target.value); state.dirty = true; };
+    $('p-crop-reset').onclick = function () { state.crop = { zoom: 1, x: 0.5, y: 0.5 }; renderPanel('crop'); state.dirty = true; };
+  }
+}
+
+/* ================= Canvas drag ================= */
+canvas.addEventListener('pointerdown', function (e) {
+  if (state.mode === 'video' && !state.videoReady) return;
+  if (state.mode === 'photo' && !state.imageReady) return;
+  var r = canvas.getBoundingClientRect();
+  if (state.tool === 'text' && state.text.content) {
+    drag = { type: 'text', sx: e.clientX, sy: e.clientY, ox: state.text.x, oy: state.text.y, w: r.width, h: r.height, moved: false };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  } else if (state.tool === 'crop') {
+    drag = { type: 'crop', sx: e.clientX, sy: e.clientY, ox: state.crop.x, oy: state.crop.y, w: r.width, h: r.height, moved: false };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  } else {
+    drag = { type: 'tap', sx: e.clientX, sy: e.clientY, w: r.width, h: r.height, moved: false };
+  }
+});
+canvas.addEventListener('pointermove', function (e) {
+  if (!drag) return;
+  var dx = (e.clientX - drag.sx) / drag.w, dy = (e.clientY - drag.sy) / drag.h;
+  if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 6) drag.moved = true;
+  if (drag.type === 'text') {
+    state.text.x = clamp(drag.ox + dx, 0.05, 0.95);
+    state.text.y = clamp(drag.oy + dy, 0.05, 0.95);
+    state.dirty = true;
+  } else if (drag.type === 'crop') {
+    state.crop.x = clamp(drag.ox - dx, 0, 1);
+    state.crop.y = clamp(drag.oy - dy, 0, 1);
+    state.dirty = true;
+    var cx = $('p-cx'), cy = $('p-cy');
+    if (cx) cx.value = state.crop.x; if (cy) cy.value = state.crop.y;
+  }
+});
+canvas.addEventListener('pointerup', function () {
+  if (!drag) return;
+  var d = drag; drag = null;
+  if (d.type === 'tap' && !d.moved && state.mode === 'video') {
+    if (state.playing) pausePlayback(); else startPlayback();
+  }
+});
+canvas.addEventListener('pointercancel', function () { drag = null; });
+
+/* ================= Music ================= */
+function loadMusicFile(file) {
+  if (currentMusicUrl) { try { URL.revokeObjectURL(currentMusicUrl); } catch (e) {} }
+  currentMusicUrl = URL.createObjectURL(file);
+  musicEl.src = currentMusicUrl;
+  musicEl.loop = true;
+  musicEl.volume = clamp(state.musicVol / 100, 0, 1);
+  state.music = { name: file.name };
+  if (state.tool === 'music') renderPanel('music');
+  toast('Music added');
+}
+
+/* ================= Export ================= */
+function setProgress(p, text) {
+  var bar = $('progress-bar'); if (bar) bar.style.width = Math.round(clamp(p, 0, 1) * 100) + '%';
+  var st = $('progress-status'); if (st && text) st.textContent = text;
+}
+
+function showResult(data) {
+  state.result = data;
+  var prev = $('result-preview');
+  prev.innerHTML = '';
+  if (data.kind === 'video') {
+    var v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.src = data.url;
+    prev.appendChild(v);
+  } else {
+    var im = document.createElement('img');
+    im.src = data.url; im.alt = 'Export preview';
+    prev.appendChild(im);
+  }
+  $('result-info').textContent = data.info;
+  var a = $('download-btn');
+  a.href = data.url; a.download = data.filename; a.textContent = 'Download';
+  var share = $('share-btn');
+  share.classList.add('hidden');
+  try {
+    if (navigator.canShare) {
+      var mime = data.blob.type || (data.kind === 'photo' ? 'image/png' : 'video/webm');
+      var file = new File([data.blob], data.filename, { type: mime });
+      if (navigator.canShare({ files: [file] })) {
+        share.classList.remove('hidden');
+        share.onclick = function () {
+          navigator.share({ files: [file], title: 'Vingo export' }).catch(function () {});
+        };
+      }
+    }
+  } catch (e) {}
+  $('result-overlay').classList.remove('hidden');
+}
+
+function closeResult() {
+  $('result-overlay').classList.add('hidden');
+  if (state.result) { try { URL.revokeObjectURL(state.result.url); } catch (e) {} }
+  state.result = null;
+}
+
+function ensureAudio() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      audioCtx = new AC();
+      audioDest = audioCtx.createMediaStreamDestination();
+    }
+    if (!videoSource) {
+      videoSource = audioCtx.createMediaElementSource(videoEl);
+      videoSource.connect(audioCtx.destination);
+      videoSource.connect(audioDest);
+    }
+    if (state.music && !musicSource && musicEl.src) {
+      musicSource = audioCtx.createMediaElementSource(musicEl);
+      musicSource.connect(audioCtx.destination);
+      musicSource.connect(audioDest);
+    }
+    return audioCtx;
+  } catch (e) { return audioCtx; }
+}
+
+function seekTo(t) {
+  return new Promise(function (res) {
+    if (!state.videoReady) return res();
+    if (Math.abs(videoEl.currentTime - t) < 0.02 && !videoEl.seeking) return res();
+    var done = false;
+    var on = function () { if (done) return; done = true; videoEl.removeEventListener('seeked', on); clearTimeout(tm); res(); };
+    var tm = setTimeout(function () { if (done) return; done = true; videoEl.removeEventListener('seeked', on); res(); }, 1200);
+    videoEl.addEventListener('seeked', on);
+    try { videoEl.currentTime = t; } catch (e) { done = true; clearTimeout(tm); res(); }
+  });
+}
+
+function pickMime(webmOnly) {
+  if (!window.MediaRecorder) return '';
+  var list = webmOnly ? ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm'] : ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm'];
+  for (var i = 0; i < list.length; i++) {
+    try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+  }
+  return '';
+}
+
+async function exportPhoto() {
+  if (!state.imageReady) return;
+  drawScene(0.35, true);
+  var blob = await new Promise(function (res) { canvas.toBlob(res, 'image/png', 1); });
+  if (!blob) { toast('Could not export this photo'); return; }
+  var url = URL.createObjectURL(blob);
+  showResult({ kind: 'photo', url: url, blob: blob, filename: 'vingo-photo-' + Date.now() + '.png', info: 'PNG • ' + canvas.width + ' × ' + canvas.height + ' • ' + fmtBytes(blob.size) });
+}
+
+var exportCancelled = false;
+async function exportVideo(webmOnly) {
+  if (!state.videoReady) return;
+  if (!window.MediaRecorder || !canvas.captureStream) { toast('This browser cannot record video. Try Chrome.'); return; }
+  var mime = pickMime(!!webmOnly);
+  if (!mime) { toast('Video export is not supported in this browser.'); return; }
+  pausePlayback();
+  state.exporting = true; exportCancelled = false;
+  $('progress-title').textContent = 'Exporting video…';
+  setProgress(0, 'Preparing…');
+  $('progress-overlay').classList.remove('hidden');
+  var audio = ensureAudio();
+  if (audio && audio.state === 'suspended') { try { await audio.resume(); } catch (e) {} }
+  videoEl.pause(); musicEl.pause();
+  videoEl.playbackRate = state.speed;
+  videoEl.volume = clamp(state.videoVol / 100, 0, 1);
+  musicEl.volume = clamp(state.musicVol / 100, 0, 1);
+  await seekTo(state.trimStart);
+  var dur = Math.max(0.1, state.trimEnd - state.trimStart);
+  var outDur = dur / state.speed;
+  var stream = canvas.captureStream(30);
+  if (audioDest) {
+    try { audioDest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); }); } catch (e) {}
+  }
+  var rec;
+  try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 }); }
+  catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { state.exporting = false; $('progress-overlay').classList.add('hidden'); toast('Could not start export'); return; } }
+  var chunks = [], stopped = false, safety = null;
+  rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+  var finish = function () {
+    if (stopped) return; stopped = true;
+    clearTimeout(safety);
+    try { rec.stop(); } catch (e) {}
+  };
+  rec.onstop = function () {
+    state.exporting = false;
+    try { videoEl.pause(); musicEl.pause(); } catch (e) {}
+    state.playing = false; state.dirty = true;
+    $('progress-overlay').classList.add('hidden');
+    if (exportCancelled) { state.dirty = true; return; }
+    var type = rec.mimeType || mime;
+    var blob = new Blob(chunks, { type: type.split(';')[0] || 'video/webm' });
+    if (!blob.size) { toast('Export failed — no video was recorded'); return; }
+    var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    var url = URL.createObjectURL(blob);
+    showResult({ kind: 'video', url: url, blob: blob, filename: 'vingo-video-' + Date.now() + '.' + ext, info: canvas.width + ' × ' + canvas.height + ' • ' + outDur.toFixed(1) + 's • ' + fmtBytes(blob.size) });
+  };
+  rec.onerror = function () {
+    stopped = true; state.exporting = false;
+    $('progress-overlay').classList.add('hidden');
+    try { videoEl.pause(); musicEl.pause(); } catch (e) {}
+    if (!webmOnly && mime.indexOf('mp4') >= 0) { exportVideo(true); return; }
+    toast('Export failed. Try again.');
+  };
+  try { rec.start(200); } catch (e) { state.exporting = false; $('progress-overlay').classList.add('hidden'); toast('Could not start recording'); return; }
+  try {
+    await videoEl.play();
+    if (state.music) { try { musicEl.currentTime = 0; await musicEl.play(); } catch (e) {} }
+  } catch (e) {}
+  var startAt = performance.now();
+  var tick = function () {
+    if (stopped) return;
+    var rel = videoEl.currentTime - state.trimStart;
+    var p = clamp(rel / dur, 0, 1);
+    setProgress(p, 'Recording ' + Math.round(p * 100) + '%');
+    drawScene(Math.max(0, rel), true);
+    var timeUp = (performance.now() - startAt) / 1000 > outDur + 2.5;
+    if (videoEl.currentTime >= state.trimEnd - 0.02 || videoEl.ended || p >= 0.999 || timeUp || exportCancelled) {
+      finish(); return;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  safety = setTimeout(function () { finish(); }, Math.max(3000, (outDur + 6) * 1000));
+}
+
+function startExport() {
+  if (state.mode === 'photo') { exportPhoto(); return; }
+  if (state.mode === 'video') { exportVideo(); return; }
+}
+
+/* ================= Collage ================= */
+function loadCollageFiles(files) {
+  var arr = Array.prototype.slice.call(files || []).slice(0, 4);
+  if (arr.length < 2) { toast('Pick 2 to 4 photos for a collage'); return; }
+  var loaded = new Array(arr.length), left = arr.length, failed = false;
+  arr.forEach(function (file, i) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      loaded[i] = img;
+      URL.revokeObjectURL(url);
+      if (--left === 0 && !failed) {
+        state.collage.images = loaded;
+        state.collage.layout = 'grid';
+        state.collage.gap = 12;
+        state.collage.bg = '#ffffff';
+        cCanvas.width = 1080; cCanvas.height = 1080;
+        showScreen('collage');
+        renderCollageUI();
+        drawCollage();
+      }
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      if (failed) return; failed = true;
+      toast('Could not load one of the photos');
+    };
+    img.src = url;
+  });
+}
+
+function drawCollage() {
+  if (!cCanvas.width) { cCanvas.width = 1080; cCanvas.height = 1080; }
+  var W = cCanvas.width, H = cCanvas.height;
+  var imgs = state.collage.images;
+  var g = state.collage.gap, n = imgs.length;
+  cCtx.setTransform(1, 0, 0, 1, 0, 0);
+  cCtx.fillStyle = state.collage.bg;
+  cCtx.fillRect(0, 0, W, H);
+  if (!n) return;
+  var cells = [];
+  var layout = state.collage.layout;
+  if (layout === 'rows') {
+    var hh = (H - g * (n - 1)) / n;
+    for (var i = 0; i < n; i++) cells.push([0, i * (hh + g), W, hh]);
+  } else if (layout === 'cols') {
+    var ww = (W - g * (n - 1)) / n;
+    for (var j = 0; j < n; j++) cells.push([j * (ww + g), 0, ww, H]);
+  } else {
+    if (n <= 2) {
+      var w2 = (W - g) / 2;
+      cells = [[0, 0, w2, H], [w2 + g, 0, w2, H]];
+    } else if (n === 3) {
+      var bigW = (W - g) * 0.58, rightW = W - g - bigW, h3 = (H - g) / 2;
+      cells = [[0, 0, bigW, H], [bigW + g, 0, rightW, h3], [bigW + g, h3 + g, rightW, h3]];
+    } else {
+      var w4 = (W - g) / 2, h4 = (H - g) / 2;
+      cells = [[0, 0, w4, h4], [w4 + g, 0, w4, h4], [0, h4 + g, w4, h4], [w4 + g, h4 + g, w4, h4]];
+    }
+  }
+  var radius = g > 0 ? Math.min(28, g + 10) : 0;
+  for (var k = 0; k < cells.length; k++) {
+    var c = cells[k], img = imgs[k % n];
+    if (!img) continue;
+    cCtx.save();
+    if (radius > 0) {
+      roundRectPath(cCtx, c[0], c[1], c[2], c[3], radius);
+      cCtx.clip();
+    }
+    var sc = Math.max(c[2] / img.naturalWidth, c[3] / img.naturalHeight);
+    var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+    cCtx.drawImage(img, c[0] + (c[2] - dw) / 2, c[1] + (c[3] - dh) / 2, dw, dh);
+    cCtx.restore();
+  }
+}
+
+function roundRectPath(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+function renderCollageUI() {
+  $('collage-badge').textContent = state.collage.images.length + ' photos';
+  $$('#c-layouts .chip').forEach(function (b) { b.classList.toggle('active', b.dataset.layout === state.collage.layout); });
+  $$('#c-colors .swatch').forEach(function (b) { b.classList.toggle('active', b.dataset.bg === state.collage.bg); });
+  $('c-gap').value = state.collage.gap; $('c-gapv').textContent = state.collage.gap;
+}
+
+function exportCollage() {
+  if (!state.collage.images.length) return;
+  drawCollage();
+  cCanvas.toBlob(function (blob) {
+    if (!blob) { toast('Could not export collage'); return; }
+    var url = URL.createObjectURL(blob);
+    showResult({ kind: 'photo', url: url, blob: blob, filename: 'vingo-collage-' + Date.now() + '.png', info: 'PNG • 1080 × 1080 • ' + fmtBytes(blob.size) });
+  }, 'image/png', 1);
+}
+
+/* ================= Events ================= */
+$('add-video').onclick = function () { state.pendingTool = null; $('file-video').value = ''; $('file-video').click(); };
+$('add-photo').onclick = function () { state.pendingTool = null; $('file-photo').value = ''; $('file-photo').click(); };
+$('add-collage').onclick = function () { $('file-collage').value = ''; $('file-collage').click(); };
+
+$$('.news-card').forEach(function (card) {
+  card.onclick = function () {
+    var preset = card.dataset.preset;
+    if (preset === 'filters') {
+      state.pendingTool = 'filters'; $('file-photo').value = ''; $('file-photo').click();
+    } else {
+      state.pendingTool = preset; $('file-video').value = ''; $('file-video').click();
+    }
+  };
+});
+
+$('file-video').onchange = function (e) { var f = e.target.files && e.target.files[0]; if (f) loadVideo(f); };
+$('file-photo').onchange = function (e) { var f = e.target.files && e.target.files[0]; if (f) loadPhoto(f); };
+$('file-collage').onchange = function (e) { loadCollageFiles(e.target.files); };
+$('file-music').onchange = function (e) { var f = e.target.files && e.target.files[0]; if (f) loadMusicFile(f); e.target.value = ''; };
+
+$('back-btn').onclick = function () { pausePlayback(); showScreen('home'); };
+$('play-btn').onclick = function () { if (state.playing) pausePlayback(); else startPlayback(); };
+$('export-btn').onclick = function () { startExport(); };
+
+$('c-back').onclick = function () { showScreen('home'); };
+$('c-export').onclick = function () { exportCollage(); };
+$('c-change').onclick = function () { $('file-collage').value = ''; $('file-collage').click(); };
+$$('#c-layouts .chip').forEach(function (b) {
+  b.onclick = function () { state.collage.layout = b.dataset.layout; renderCollageUI(); drawCollage(); };
+});
+$$('#c-colors .swatch').forEach(function (b) {
+  b.onclick = function () { state.collage.bg = b.dataset.bg; renderCollageUI(); drawCollage(); };
+});
+$('c-gap').oninput = function (e) { state.collage.gap = parseInt(e.target.value, 10); $('c-gapv').textContent = state.collage.gap; drawCollage(); };
+
+$('progress-cancel').onclick = function () { exportCancelled = true; };
+$('done-btn').onclick = function () { closeResult(); };
+
+videoEl.addEventListener('loadeddata', function () { state.dirty = true; });
+videoEl.addEventListener('seeked', function () { state.dirty = true; updateTimeUI(); });
+videoEl.addEventListener('ended', function () { state.dirty = true; });
+
+document.addEventListener('visibilitychange', function () { if (document.hidden) pausePlayback(); });
+
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
