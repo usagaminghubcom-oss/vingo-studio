@@ -1,14 +1,12 @@
 name: Deploy Vingo site
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      site_url:
-        description: Optional URL to fetch index.html from
-        required: false
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -21,26 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Update index.html from URL
-        if: ${{ github.event.inputs.site_url != '' }}
-        env:
-          SITE_URL: ${{ github.event.inputs.site_url }}
-        run: |
-          curl -fL --retry 3 --max-time 90 -o new-index.html "$SITE_URL"
-          test -s new-index.html
-          grep -qi "<!DOCTYPE html>" new-index.html
-          grep -q "Create New" new-index.html
-          grep -q "Collage" new-index.html
-          cp new-index.html index.html
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish simplified Vingo page [skip ci]"
-            git push origin HEAD:main
-          fi
       - name: Prepare site
         run: |
           mkdir -p _site
