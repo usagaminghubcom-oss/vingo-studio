@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#090910">
+<title>Vingo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239865FF'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="home-inner">
+      <header class="home-head">
+        <h1>VINGO</h1>
+        <p>ULTIMATE CREATOR STUDIO</p>
+      </header>
+
+      <div class="home-actions">
+        <button class="btn big" id="btn-new-video">＋ NEW VIDEO</button>
+        <button class="btn big" id="btn-new-photo">▧ PHOTO EDITOR</button>
+        <button class="btn big" id="btn-settings">⚙ SETTINGS</button>
+      </div>
+
+      <h2 class="section-title">ALL FEATURES</h2>
+      <div id="features-grid" class="features-grid"></div>
+      <p class="home-foot">Everything runs on your phone, right in the browser. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO EDITOR ============ -->
+  <section id="screen-video" class="screen">
+    <header class="editor-head">
+      <button id="v-back" class="ghost">← BACK</button>
+      <span class="editor-title">VINGO EDITOR</span>
+      <button id="v-export-top" class="ghost accent">EXPORT</button>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="video-canvas"></canvas>
+      <div id="v-empty" class="stage-empty">NO VIDEO</div>
+      <button id="v-playbtn" class="play-fab hidden" aria-label="Play">▶</button>
+    </div>
+
+    <div class="timeline" id="v-timeline">
+      <div class="tl-row">
+        <span class="tl-tag">TRIM</span>
+        <span class="tl-time" id="v-time">0:00 / 0:00</span>
+      </div>
+      <div class="tl-slider">
+        <label class="tl-mini">START</label>
+        <input type="range" id="v-trim-start" min="0" max="10" step="0.05" value="0">
+        <span class="tl-val" id="v-trim-start-val">0:00.0</span>
+      </div>
+      <div class="tl-slider">
+        <label class="tl-mini">END</label>
+        <input type="range" id="v-trim-end" min="0" max="10" step="0.05" value="10">
+        <span class="tl-val" id="v-trim-end-val">0:10.0</span>
+      </div>
+    </div>
+
+    <div class="toolgrid" id="v-toolgrid"></div>
+    <div class="panel" id="v-panel"></div>
+  </section>
+
+  <!-- ============ PHOTO EDITOR ============ -->
+  <section id="screen-photo" class="screen">
+    <header class="editor-head">
+      <button id="p-back" class="ghost">← BACK</button>
+      <span class="editor-title">VINGO PHOTO</span>
+      <button id="p-export-top" class="ghost accent">EXPORT</button>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="photo-canvas"></canvas>
+    </div>
+
+    <div class="toolgrid" id="p-toolgrid"></div>
+    <div class="panel" id="p-panel"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="screen-settings" class="screen">
+    <header class="editor-head">
+      <button id="s-back" class="ghost">← BACK</button>
+      <span class="editor-title">SETTINGS</span>
+      <span class="ghost hidden">·</span>
+    </header>
+    <div class="settings-body">
+      <div class="card">
+        <h3>Export quality</h3>
+        <div class="chip-row" id="set-quality">
+          <button class="chip" data-v="720">720p</button>
+          <button class="chip" data-v="1080">1080p</button>
+        </div>
+        <p class="hint">720p is faster on phones. 1080p is sharper but slower to export.</p>
+      </div>
+      <div class="card">
+        <h3>Frame rate</h3>
+        <div class="chip-row" id="set-fps">
+          <button class="chip" data-v="24">24 fps</button>
+          <button class="chip" data-v="30">30 fps</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Photo export format</h3>
+        <div class="chip-row" id="set-photoformat">
+          <button class="chip" data-v="png">PNG</button>
+          <button class="chip" data-v="jpeg">JPG</button>
+        </div>
+      </div>
+      <button class="btn big" id="set-save">SAVE SETTINGS</button>
+    </div>
+  </section>
+
+  <!-- ============ EXPORT OVERLAY ============ -->
+  <div id="export-overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 id="export-title">EXPORTING…</h2>
+      <div class="progress"><div id="export-bar" class="progress-bar"></div></div>
+      <p id="export-status" class="hint">Keep this screen open while Vingo records your video.</p>
+      <button class="btn" id="export-cancel">CANCEL</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT OVERLAY ============ -->
+  <div id="result-overlay" class="overlay hidden">
+    <div class="overlay-box wide">
+      <h2>READY</h2>
+      <div id="result-preview"></div>
+      <p id="result-info" class="hint"></p>
+      <a id="result-download" class="btn big accent-bg" download>⬇ DOWNLOAD</a>
+      <button class="btn" id="result-close">DONE</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <input type="file" id="video-input" accept="video/*" hidden>
+  <input type="file" id="photo-input" accept="image/*" hidden>
+  <input type="file" id="photo2-input" accept="image/*" hidden>
+  <input type="file" id="audio-input" accept="audio/*" hidden>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/export.js"></script>
+</body>
+</html>
