@@ -574,7 +574,7 @@ function applyEffect(ctx, W, H) {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'screen';
-    g = ctx.createLinearGradient(W, H; W * 0.4, H * 0.6);
+    g = ctx.createLinearGradient(W, H, W * 0.4, H * 0.6);
     g.addColorStop(0, 'rgba(120,80,255,0.2)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
