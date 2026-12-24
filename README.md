@@ -1,34 +1,32 @@
-# Vingo — Ultimate Creator Studio
+# Vingo Video Editor
 
-Phone-first video and photo editor that runs fully in the browser. Everything is edited on the phone: nothing is uploaded to any server.
+Phone-first video and photo editor that runs fully in the browser. Editing, preview and export happen on the phone; nothing is uploaded.
 
 Live: https://usagaminghubcom-oss.github.io/vingo-studio/
 
+## Build and deploy
+
+The deployed site is built from the `vingo-site.zip` asset on the `site-v2` release. The workflow in `.github/workflows/deploy.yml` downloads that bundle and publishes it with GitHub Pages.
+
+## Screens
+
+- Home: VINGO v3.0 header with official logo, New Project hero, AI Video, Quick Cut, Photo Mode / Edit / Captions / Music / All Tools, templates row, projects list, bottom nav.
+- Editor: timeline with real frame thumbnails, ruler, draggable playhead, video/audio/text/effect tracks, quick strip, Edit / Audio / Text / Overlay / Effects / Adjust / Filter tabs and all 21 tools.
+- Text & Stickers Studio: v4.0 blue layout with right tool rail, clip strip, audio and text tracks, style presets, fonts, colours, animations, sticker grid and Split / Delete / Duplicate / Speed / Filter / Done bar.
+- Export: v5.0 screen with preview, live progress bar, mini timeline, resolution / frame rate / bitrate / format cards, Save Draft and Export Now.
+- Templates, Projects, Profile, Settings and Search.
+
 ## What works
 
-Home: ＋ NEW VIDEO, ▧ PHOTO EDITOR, ⚙ SETTINGS, and the full feature grid (Video Editor, Photo Editor, Music Studio, Filters, Effects, Transitions, Text Editor, Stickers, Slow Motion, Speed Control, Chroma Key, Keyframes, Audio Mixer, Templates, Collage, Background, Color Grading, Export Studio).
+- Pick a video or photo (or record with the camera input), load multiple clips, split at the playhead, trim, speed 0.25x–3x, reverse, delete/duplicate.
+- 14 filters, 40+ effects including Fire, Lightning, Fire + Lightning, Inferno, Storm Strike, Burn, Ember, Thunder, Apocalypse, Wildfire, Voltage, Glow, Light Leak, VHS, 8mm, Glitch, CRT, Vaporwave and six 3D effects. Every effect changes both the live preview and the exported video.
+- Text overlays with drag, resize, fonts, colours, opacity, alignment, background, outline, underline, animations and timing. Stickers with drag/resize. Picture-in-picture photo/video overlays with opacity and rounded corners.
+- Canvas aspect 16:9 / 9:16 / 1:1 / 4:5, Cover or Contain with blurred background, background colour, crop zoom and move.
+- Audio: original video volume, clip volume, built-in music tracks, upload audio, music volume and fade in/out.
+- Transitions between clips (Fade, Slide, Zoom, Flash, Glitch, Spin, Cube, Wipe) and a draggable timeline playhead.
+- Undo / redo history for edits.
+- Drafts saved in IndexedDB with media blobs, thumbnails, duration, resolution and size; sample projects included.
+- Export records the real edited timeline with MediaRecorder (canvas + audio mix into the recorded stream) at the chosen resolution, frame rate, bitrate and format where the browser supports it. MP4 is used where supported, otherwise WebM; photo projects export as PNG/JPG. The result downloads and can be downloaded/shared again.
+- Fullscreen preview, search across tools/effects/templates, export defaults in Settings.
 
-Video editor:
-- choose a video from the phone, real-time preview
-- trim (start / end), split clip (keep first or second half), reverse (frame-stepped export)
-- speed / slow motion 0.25x–3x
-- 11 filters + brightness, contrast, saturation, warmth (color grading)
-- effects: vignette, scanlines, light leak, matte, mirror
-- text overlays (size, colour, outline, drag on preview), emoji stickers (size, rotation, drag)
-- transitions: fade in / fade out
-- keyframes: animated zoom start → end
-- chroma key (green / blue screen, tolerance)
-- music: video sound volume, add a music file, music volume (mixed into the export)
-- crop / aspect ratio: original, 9:16, 1:1, 4:5, 16:9
-- export: records the edited video in the browser (MediaRecorder) to MP4 where supported, else WebM, with download button
-- templates: one-tap looks
-
-Photo editor:
-- choose a photo, aspect crop, rotate 90°, flip H/V, background colour + fit mode
-- filters, adjustments, effects, text, stickers
-- collage: add a second photo, side by side or top/bottom
-- export PNG or JPG
-
-Settings: export quality 720p/1080p, frame rate 24/30, photo format, saved on the phone.
-
-Made by Rohan Thakare.
+All editing and export runs locally on the device. No account and no server upload.
